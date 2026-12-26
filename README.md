@@ -1,0 +1,51 @@
+# DataGuard | Data Quality & Incident Detection
+
+An incremental data engineering portfolio project by Yojak Choubisa, developed with AI coding assistance. The goal is to detect data quality incidents before unreliable retail KPIs reach a dashboard, while preserving valid business records and making every decision auditable.
+
+## Source and scope
+
+- Planned source: Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5BW33](https://doi.org/10.24432/C5BW33) · [Official dataset](https://archive.ics.uci.edu/dataset/352/online%2Bretail).
+- UCI describes 541,909 UK retailer transaction lines from December 2010 to December 2011; data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Day 1 has not downloaded or profiled this dataset. No real-data findings are claimed yet.
+- The planned data grain is a transaction **line item**, not an invoice. An invoice may include several products. UCI documents invoice numbers starting with C/c as cancellations.
+- Preserve the raw dataset unmodified; introduce simulated incidents only into separate, labeled copies. Do not treat every identical record as a proven duplicate without a reliable line identifier. Missing customer IDs warrant investigation; they need not invalidate line-level monetary totals.
+
+## Day 1: Define the KPI contract and a runnable acceptance test
+
+Signed line value = quantity × unit price (GBP). The total includes signed cancellation quantities. It is not a claim about booked revenue, profit or real business savings.
+
+Four synthetic line items illustrate the invariant:
+
+| Invoice | Product | Qty | Unit GBP | Signed GBP |
+|---|---|---:|---:|---:|
+| 100001 | A | 2 | 3 | 6 |
+| 100001 | B | 1 | 4 | 4 |
+| C100002 | A | -1 | 3 | -3 |
+| 100003 | A | 1 | 3 | 3 |
+| **Total** | | | | **10** |
+
+Appending a known injected repeat of the first line gives £16; the £6 difference is simulated KPI inflation. These are illustrative fixtures, not observed retailer incidents. The baseline deliberately retains the two legitimate items on the same invoice and the valid cancellation.
+
+Run the two tests (Python 3.10+, standard library only):
+
+```bash
+python -m unittest -v
+```
+
+`dataguard.py` implements only the signed value baseline today. `test_dataguard.py` verifies the clean and corrupted fixtures. No automatic detection, cleaning, real data ingestion or dashboard exists yet.
+
+## Incremental roadmap
+
+1. KPI contract and regression fixture ✅
+2. Reproducible source ingestion and schema validation
+3. Exact-repeat and missing-field alerts
+4. Type checks, sign/cancellation treatment, and business rules
+5. Time and volume anomaly rules
+6. Data contracts and KPI reconciliation
+7. Incident severity, logs, quarantine and command-line workflow
+8. Dashboard and controlled fault-injection evaluation
+9. CI, reproducible documentation, and interview walkthrough
+
+## Interview explanation
+
+"I started with a measurable invariant. A legitimate invoice can have several product lines, and cancellation quantities must retain their sign. A known injected repeat changed the synthetic total from £10 to £16, so the test establishes a concrete failure that the future quality rules must detect. I use decimal arithmetic for currency, and separate simulation from the real source."
+
