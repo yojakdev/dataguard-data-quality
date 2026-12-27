@@ -4,9 +4,9 @@ An incremental data engineering portfolio project by Yojak Choubisa, developed w
 
 ## Source and scope
 
-- Planned source: Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5BW33](https://doi.org/10.24432/C5BW33) · [Official dataset](https://archive.ics.uci.edu/dataset/352/online%2Bretail).
-- UCI describes 541,909 UK retailer transaction lines from December 2010 to December 2011; data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Day 1 has not downloaded or profiled this dataset. No real-data findings are claimed yet.
-- The planned data grain is a transaction **line item**, not an invoice. An invoice may include several products. UCI documents invoice numbers starting with C/c as cancellations.
+- Source: Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5BW33](https://doi.org/10.24432/C5BW33) · [Official dataset](https://archive.ics.uci.edu/dataset/352/online%2Bretail).
+- UCI describes 541,909 UK retailer transaction lines from December 2010 to December 2011; data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). On Day 2 the official archive was downloaded and all 541,909 data rows were counted and the eight-column workbook header was verified. No quality findings are claimed yet.
+- The data grain is a transaction **line item**, not an invoice. An invoice may include several products. UCI documents invoice numbers starting with C/c as cancellations.
 - Preserve the raw dataset unmodified; introduce simulated incidents only into separate, labeled copies. Do not treat every identical record as a proven duplicate without a reliable line identifier. Missing customer IDs warrant investigation; they need not invalidate line-level monetary totals.
 
 ## Day 1: Define the KPI contract and a runnable acceptance test
@@ -25,18 +25,35 @@ Four synthetic line items illustrate the invariant:
 
 Appending a known injected repeat of the first line gives £16; the £6 difference is simulated KPI inflation. These are illustrative fixtures, not observed retailer incidents. The baseline deliberately retains the two legitimate items on the same invoice and the valid cancellation.
 
-Run the two tests (Python 3.10+, standard library only):
+Day 1 uses only the Python standard library; install the Day 2 dependency before running the full suite:
 
 ```bash
+python -m pip install -r requirements.txt
 python -m unittest -v
 ```
 
-`dataguard.py` implements only the signed value baseline today. `test_dataguard.py` verifies the clean and corrupted fixtures. No automatic detection, cleaning, real data ingestion or dashboard exists yet.
+`dataguard.py` and `test_dataguard.py` preserve the original signed-value baseline and regression fixtures.
+
+## Day 2: Reproducible source ingestion and schema validation
+
+Downloaded the official UCI ZIP on 2026-12-27. No raw workbook is tracked in this repository. From the repository folder, using Python 3.10+ (tested on Python 3.12) and the pinned openpyxl version:
+
+```bash
+mkdir -p data/raw
+curl -fL 'https://archive.ics.uci.edu/static/public/352/online%2Bretail.zip' -o data/raw/online-retail.zip
+python ingest.py data/raw/online-retail.zip
+```
+
+The loader checks the exact archive fingerprint before opening it, requires the expected XLSX member and one worksheet, verifies the exact ordered eight-column header, and streams rows read-only. It returned **541,909 line-item rows**, matching UCI's published count. The [source manifest](source_manifest.json) contains the verified archive and workbook SHA-256 fingerprints and the column list.
+
+This is a structural gate, not a claim that every row is valid. The script does not drop duplicates, fill blanks, change signs, or calculate retail revenue. Those rules are separate future milestones. The acceptance tests check correct input, mismatched or extra columns, wrong workbook member, changed checksum and incorrect row count; the original KPI tests still pass.
+
+**Interview explanation:** Before checking values, I validate the source version and table structure. If the file changes or a required column disappears, the ingestion fails rather than silently reporting misleading metrics. All rows are preserved for downstream checks.
 
 ## Incremental roadmap
 
 1. KPI contract and regression fixture ✅
-2. Reproducible source ingestion and schema validation
+2. Reproducible source ingestion and schema validation ✅
 3. Exact-repeat and missing-field alerts
 4. Type checks, sign/cancellation treatment, and business rules
 5. Time and volume anomaly rules
