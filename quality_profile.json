@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "workbook_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "worksheet": "Online Retail",
+  "columns": [
+    "InvoiceNo",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "UnitPrice",
+    "CustomerID",
+    "Country"
+  ],
+  "data_rows": 541909,
+  "distinct_parsed_rows": 536641,
+  "exact_repeat_groups": 4879,
+  "exact_repeat_rows_beyond_first": 5268,
+  "rows_in_exact_repeat_groups": 10147,
+  "missing_cells_by_field": {
+    "InvoiceNo": 0,
+    "StockCode": 0,
+    "Description": 1454,
+    "Quantity": 0,
+    "InvoiceDate": 0,
+    "UnitPrice": 0,
+    "CustomerID": 135080,
+    "Country": 0
+  },
+  "rows_with_any_missing_field": 135080,
+  "rows_retained": 541909
+}

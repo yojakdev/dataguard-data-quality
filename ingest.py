@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import io
 import json
+from contextlib import contextmanager
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -28,12 +29,12 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def inspect_archive(path: Path, *, expected_sha: str | None = None,
-                    expected_rows: int | None = None) -> dict:
-    """Return structural metadata, with no dropping or rewriting of line items.
+@contextmanager
+def open_validated_rows(path: Path, *, expected_sha: str | None = None):
+    """Expose the checked source metadata and read-only row iterator.
 
-    The optional fingerprint and row count bind a run to a known source;
-    leave them unset only for isolated test fixtures.
+    Consume the iterator within this context; the workbook closes on exit.
+    Callers verify the final row count before returning any report.
     """
     digest = sha256(path)
     if expected_sha is not None and digest != expected_sha:
@@ -54,18 +55,29 @@ def inspect_archive(path: Path, *, expected_sha: str | None = None,
         header = next(rows, ())
         if header != HEADERS:
             raise ValueError(f"Header mismatch: expected {HEADERS!r}; got {header!r}")
-        row_count = sum(1 for _ in rows)
-        if expected_rows is not None and row_count != expected_rows:
-            raise ValueError(f"Expected {expected_rows} data rows; got {row_count}")
-        return {
+        metadata = {
             "archive_sha256": digest,
             "workbook_sha256": hashlib.sha256(payload).hexdigest(),
             "worksheet": sheet.title,
             "columns": list(header),
-            "data_rows": row_count,
         }
+        yield metadata, rows
     finally:
         workbook.close()
+
+
+def validate_row_count(row_count: int, expected_rows: int | None) -> None:
+    if expected_rows is not None and row_count != expected_rows:
+        raise ValueError(f"Expected {expected_rows} data rows; got {row_count}")
+
+
+def inspect_archive(path: Path, *, expected_sha: str | None = None,
+                    expected_rows: int | None = None) -> dict:
+    """Return structural metadata without modifying or dropping rows."""
+    with open_validated_rows(path, expected_sha=expected_sha) as (metadata, rows):
+        row_count = sum(1 for _ in rows)
+        validate_row_count(row_count, expected_rows)
+        return {**metadata, "data_rows": row_count}
 
 
 def main() -> None:
