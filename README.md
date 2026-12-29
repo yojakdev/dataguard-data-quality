@@ -74,18 +74,50 @@ The [reproducible aggregate profile](quality_profile.json) reports:
 
 All other fields have zero missing values under this rule. Missing means a blank cell, empty text or whitespace-only text; zero is not missing. A row with two missing fields is counted once in the any-missing total. The exact-repeat check compares all eight parsed fields; it does not treat a repeated invoice number alone as a duplicate. Numeric equality follows Python (1 and 1.0 compare equal); boolean and numeric types are kept separate. A repeat may be legitimate without a reliable line-level identifier, so these are warnings, not confirmed duplicate transactions. No values were dropped, filled, corrected, or exported at row level.
 
-The shared read-only loader still validates the checksum, member and header before streaming and verifies the row count before returning a report. An in-memory counter keeps one key per distinct row; for substantially larger data, use an external grouping implementation. Fourteen synthetic regression tests cover the prior milestones, repeated invoice IDs with distinct items, known repeat injection, missing fields, zero handling and immutable-source checks. The official archive's SHA-256 remained unchanged. An independent pandas check also matched the repeat, missing-field and retained-row counts. Type/sign rules remain the next milestone.
+The shared read-only loader still validates the checksum, member and header before streaming and verifies the row count before returning a report. An in-memory counter keeps one key per distinct row; for substantially larger data, use an external grouping implementation. Fourteen synthetic regression tests cover the prior milestones, repeated invoice IDs with distinct items, known repeat injection, missing fields, zero handling and immutable-source checks. The official archive's SHA-256 remained unchanged. An independent pandas check also matched the repeat, missing-field and retained-row counts. Day 4 adds independent field/sign and volume checks without replacing the repeat profile.
 
 **Interview explanation:** I count exact repeats using all columns, but preserve records because an invoice can legitimately contain several line items. I report blanks separately; missing customer IDs affect customer-level analytics, not necessarily line-value calculations.
+
+## Day 4: Field contracts, signed-value reconciliation and daily volume signals
+
+```bash
+python contracts.py data/raw/online-retail.zip > contract_audit.json
+python -m unittest -v
+```
+
+The [aggregate audit](contract_audit.json) contains 305 observed date buckets, row-level rule counts aggregated by severity (no identifiers), and a precisely reconciled signed-value calculation.
+
+| Check on the pinned source | Observed |
+|---|---:|
+| Rows retained | 541,909 |
+| Pass field contract without warnings | 406,789 |
+| Rows requiring field/sign review | 135,120 |
+| Blocked from proposed KPI view | 0 |
+| Cancellation-prefix rows | 9,288 |
+| Negative quantity without cancellation prefix | 1,336 |
+| Positive quantity with cancellation prefix | 0 |
+| Zero unit prices | 2,515 |
+| Negative unit prices | 2 |
+| Daily volume warning dates | 9 |
+
+Pass/warning/block above describe only the field/sign contract; exact-repeat candidates are independently counted on Day 3. Findings overlap, so do not add their row counts to obtain distinct rows. Cancellation-prefix rows are not all negative-quantity records: the other negative quantities may be adjustments, returns or other events requiring review. Zero or negative unit-price cells are not automatically discarded. Three nonstandard invoice identifiers are reported, not force-converted to a standard invoice. Missing customer IDs and descriptions remain warnings; absent or nonnumeric quantity/price, unusable required keys, and invalid timestamps block the proposed KPI view. Numeric strings and booleans are not silently coerced. Dates use the source's naive timestamps, with a December 2010–December 2011 analytical window; this is not a timezone or coverage claim.
+
+**Reconciliation:** all 541,909 rows had computable signed line value. The raw computable total and eligible total both equal **£9,747,747.934**, difference £0. This is a mathematical sum of signed quantity × unit price, not booked revenue, profit, an audited business KPI, or validated sales. Exact-repeat warnings and zero/negative-price rows are still included. In a corrupted synthetic copy, a computable blocked line is accounted for separately and an uncomputable monetary value is counted rather than imputed to zero. The invariant is input computable value = eligible value + blocked computable value.
+
+**Daily volume:** compare an interior observed day against the median of the four previous interior observed dates on the same weekday, when baseline ≥20 rows. Flag ratios below 0.5× or above 2×. The first and last observations are excluded as potentially partial. Interior coverage is assumed, not verified. Missing calendar dates are not labeled outages; these thresholds are illustrative and observed spikes/dips are investigation signals, not proof of incidents. Example: 2011-08-30 had 3,235 lines versus baseline 1,244 (2.60×); 2011-02-06 had 279 versus 800.5 (0.35×). No future dates inform the baseline.
+
+The source archive checksum was verified before and after reading. An independent pandas calculation matched row count, cancellation-prefix and sign/price exception counts, and the exact signed-value total. Twenty-four regression tests now cover this milestone, including numeric/text/boolean distinctions, cancellation signs, missing optional fields, blocked-versus-uncomputable reconciliation, date bounds, overlapping warnings, prior-only volume baselines, a real XLSX test fixture, and earlier tests. Next: incident reporting, local quarantine, fault-injection evaluation and a unified CLI/dashboard.
+
+**Interview explanation:** A missing customer ID does not invalidate line-level arithmetic. I distinguish warnings (retain and investigate) from blockers (exclude only from the proposed KPI view). I preserve signed cancellations, account separately for blocked and uncomputable rows, and compare volume to prior same weekdays rather than using tomorrow's information.
 
 ## Incremental roadmap
 
 1. KPI contract and regression fixture ✅
 2. Reproducible source ingestion and schema validation ✅
 3. Exact-repeat and missing-field alerts ✅
-4. Type checks, sign/cancellation treatment, and business rules
-5. Time and volume anomaly rules
-6. Data contracts and KPI reconciliation
+4. Type checks, sign/cancellation treatment, and business rules ✅
+5. Time and volume anomaly rules ✅
+6. Data contracts and KPI reconciliation ✅
 7. Incident severity, logs, quarantine and command-line workflow
 8. Dashboard and controlled fault-injection evaluation
 9. CI, reproducible documentation, and interview walkthrough
