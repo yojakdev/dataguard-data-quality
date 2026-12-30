@@ -1,0 +1,1769 @@
+{
+  "source": {
+    "archive_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+    "workbook_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "worksheet": "Online Retail",
+    "columns": [
+      "InvoiceNo",
+      "StockCode",
+      "Description",
+      "Quantity",
+      "InvoiceDate",
+      "UnitPrice",
+      "CustomerID",
+      "Country"
+    ]
+  },
+  "contract": {
+    "data_rows": 541909,
+    "rows_retained_in_source": 541909,
+    "rows_blocked_from_kpi": 0,
+    "rows_eligible_for_kpi": 541909,
+    "rows_with_warning_including_blocked": 135120,
+    "rows_by_highest_severity": {
+      "pass": 406789,
+      "warning": 135120,
+      "block": 0
+    },
+    "cancellation_prefix_rows": 9288,
+    "findings": [
+      {
+        "rule": "customer_id_missing",
+        "severity": "warning",
+        "rows": 135080
+      },
+      {
+        "rule": "description_invalid_type",
+        "severity": "warning",
+        "rows": 1
+      },
+      {
+        "rule": "description_missing",
+        "severity": "warning",
+        "rows": 1454
+      },
+      {
+        "rule": "invoice_nonstandard_format",
+        "severity": "warning",
+        "rows": 3
+      },
+      {
+        "rule": "negative_quantity_non_cancellation",
+        "severity": "warning",
+        "rows": 1336
+      },
+      {
+        "rule": "unit_price_negative",
+        "severity": "warning",
+        "rows": 2
+      },
+      {
+        "rule": "unit_price_zero",
+        "severity": "warning",
+        "rows": 2515
+      }
+    ],
+    "reconciliation": {
+      "currency": "GBP",
+      "computable_rows": 541909,
+      "uncomputable_rows": 0,
+      "input_computable_signed_value": "9747747.934",
+      "eligible_signed_value": "9747747.934",
+      "blocked_computable_signed_value": "0",
+      "difference": "0.000"
+    },
+    "daily": [
+      {
+        "date": "2010-12-01",
+        "observed_rows": 3108,
+        "eligible_signed_value_gbp": "58635.56"
+      },
+      {
+        "date": "2010-12-02",
+        "observed_rows": 2109,
+        "eligible_signed_value_gbp": "46207.28"
+      },
+      {
+        "date": "2010-12-03",
+        "observed_rows": 2202,
+        "eligible_signed_value_gbp": "45620.46"
+      },
+      {
+        "date": "2010-12-05",
+        "observed_rows": 2725,
+        "eligible_signed_value_gbp": "31383.95"
+      },
+      {
+        "date": "2010-12-06",
+        "observed_rows": 3878,
+        "eligible_signed_value_gbp": "53860.18"
+      },
+      {
+        "date": "2010-12-07",
+        "observed_rows": 2963,
+        "eligible_signed_value_gbp": "45059.05"
+      },
+      {
+        "date": "2010-12-08",
+        "observed_rows": 2647,
+        "eligible_signed_value_gbp": "44189.84"
+      },
+      {
+        "date": "2010-12-09",
+        "observed_rows": 2891,
+        "eligible_signed_value_gbp": "52532.13"
+      },
+      {
+        "date": "2010-12-10",
+        "observed_rows": 2758,
+        "eligible_signed_value_gbp": "57404.91"
+      },
+      {
+        "date": "2010-12-12",
+        "observed_rows": 1451,
+        "eligible_signed_value_gbp": "17240.92"
+      },
+      {
+        "date": "2010-12-13",
+        "observed_rows": 2283,
+        "eligible_signed_value_gbp": "35379.34"
+      },
+      {
+        "date": "2010-12-14",
+        "observed_rows": 2087,
+        "eligible_signed_value_gbp": "42843.29"
+      },
+      {
+        "date": "2010-12-15",
+        "observed_rows": 1349,
+        "eligible_signed_value_gbp": "29443.69"
+      },
+      {
+        "date": "2010-12-16",
+        "observed_rows": 1790,
+        "eligible_signed_value_gbp": "48334.35"
+      },
+      {
+        "date": "2010-12-17",
+        "observed_rows": 3115,
+        "eligible_signed_value_gbp": "43534.19"
+      },
+      {
+        "date": "2010-12-19",
+        "observed_rows": 522,
+        "eligible_signed_value_gbp": "7517.31"
+      },
+      {
+        "date": "2010-12-20",
+        "observed_rows": 1763,
+        "eligible_signed_value_gbp": "24741.75"
+      },
+      {
+        "date": "2010-12-21",
+        "observed_rows": 1586,
+        "eligible_signed_value_gbp": "47097.94"
+      },
+      {
+        "date": "2010-12-22",
+        "observed_rows": 291,
+        "eligible_signed_value_gbp": "6134.57"
+      },
+      {
+        "date": "2010-12-23",
+        "observed_rows": 963,
+        "eligible_signed_value_gbp": "11796.31"
+      },
+      {
+        "date": "2011-01-04",
+        "observed_rows": 1184,
+        "eligible_signed_value_gbp": "14950.48"
+      },
+      {
+        "date": "2011-01-05",
+        "observed_rows": 1743,
+        "eligible_signed_value_gbp": "-1566.23"
+      },
+      {
+        "date": "2011-01-06",
+        "observed_rows": 1832,
+        "eligible_signed_value_gbp": "37392.74"
+      },
+      {
+        "date": "2011-01-07",
+        "observed_rows": 1794,
+        "eligible_signed_value_gbp": "27233.14"
+      },
+      {
+        "date": "2011-01-09",
+        "observed_rows": 1117,
+        "eligible_signed_value_gbp": "15710.80"
+      },
+      {
+        "date": "2011-01-10",
+        "observed_rows": 1976,
+        "eligible_signed_value_gbp": "24191.64"
+      },
+      {
+        "date": "2011-01-11",
+        "observed_rows": 1454,
+        "eligible_signed_value_gbp": "67817.13"
+      },
+      {
+        "date": "2011-01-12",
+        "observed_rows": 1809,
+        "eligible_signed_value_gbp": "23958.78"
+      },
+      {
+        "date": "2011-01-13",
+        "observed_rows": 1445,
+        "eligible_signed_value_gbp": "20533.54"
+      },
+      {
+        "date": "2011-01-14",
+        "observed_rows": 1510,
+        "eligible_signed_value_gbp": "47377.26"
+      },
+      {
+        "date": "2011-01-16",
+        "observed_rows": 646,
+        "eligible_signed_value_gbp": "7116.61"
+      },
+      {
+        "date": "2011-01-17",
+        "observed_rows": 2557,
+        "eligible_signed_value_gbp": "29256.00"
+      },
+      {
+        "date": "2011-01-18",
+        "observed_rows": 1447,
+        "eligible_signed_value_gbp": "18680.80"
+      },
+      {
+        "date": "2011-01-19",
+        "observed_rows": 1416,
+        "eligible_signed_value_gbp": "25585.81"
+      },
+      {
+        "date": "2011-01-20",
+        "observed_rows": 1502,
+        "eligible_signed_value_gbp": "17995.91"
+      },
+      {
+        "date": "2011-01-21",
+        "observed_rows": 1594,
+        "eligible_signed_value_gbp": "31978.44"
+      },
+      {
+        "date": "2011-01-23",
+        "observed_rows": 879,
+        "eligible_signed_value_gbp": "10285.95"
+      },
+      {
+        "date": "2011-01-24",
+        "observed_rows": 1485,
+        "eligible_signed_value_gbp": "25555.62"
+      },
+      {
+        "date": "2011-01-25",
+        "observed_rows": 1654,
+        "eligible_signed_value_gbp": "27971.52"
+      },
+      {
+        "date": "2011-01-26",
+        "observed_rows": 1289,
+        "eligible_signed_value_gbp": "19493.32"
+      },
+      {
+        "date": "2011-01-27",
+        "observed_rows": 1575,
+        "eligible_signed_value_gbp": "21092.14"
+      },
+      {
+        "date": "2011-01-28",
+        "observed_rows": 1008,
+        "eligible_signed_value_gbp": "18567.77"
+      },
+      {
+        "date": "2011-01-30",
+        "observed_rows": 722,
+        "eligible_signed_value_gbp": "6456.44"
+      },
+      {
+        "date": "2011-01-31",
+        "observed_rows": 1509,
+        "eligible_signed_value_gbp": "22364.65"
+      },
+      {
+        "date": "2011-02-01",
+        "observed_rows": 1574,
+        "eligible_signed_value_gbp": "28433.22"
+      },
+      {
+        "date": "2011-02-02",
+        "observed_rows": 1411,
+        "eligible_signed_value_gbp": "21048.45"
+      },
+      {
+        "date": "2011-02-03",
+        "observed_rows": 989,
+        "eligible_signed_value_gbp": "23344.58"
+      },
+      {
+        "date": "2011-02-04",
+        "observed_rows": 1232,
+        "eligible_signed_value_gbp": "24994.17"
+      },
+      {
+        "date": "2011-02-06",
+        "observed_rows": 279,
+        "eligible_signed_value_gbp": "3457.11"
+      },
+      {
+        "date": "2011-02-07",
+        "observed_rows": 1261,
+        "eligible_signed_value_gbp": "25525.99"
+      },
+      {
+        "date": "2011-02-08",
+        "observed_rows": 1228,
+        "eligible_signed_value_gbp": "20728.14"
+      },
+      {
+        "date": "2011-02-09",
+        "observed_rows": 879,
+        "eligible_signed_value_gbp": "16692.58"
+      },
+      {
+        "date": "2011-02-10",
+        "observed_rows": 785,
+        "eligible_signed_value_gbp": "13427.54"
+      },
+      {
+        "date": "2011-02-11",
+        "observed_rows": 957,
+        "eligible_signed_value_gbp": "20387.28"
+      },
+      {
+        "date": "2011-02-13",
+        "observed_rows": 624,
+        "eligible_signed_value_gbp": "5535.40"
+      },
+      {
+        "date": "2011-02-14",
+        "observed_rows": 1108,
+        "eligible_signed_value_gbp": "26222.03"
+      },
+      {
+        "date": "2011-02-15",
+        "observed_rows": 1335,
+        "eligible_signed_value_gbp": "36842.58"
+      },
+      {
+        "date": "2011-02-16",
+        "observed_rows": 1191,
+        "eligible_signed_value_gbp": "24730.81"
+      },
+      {
+        "date": "2011-02-17",
+        "observed_rows": 1719,
+        "eligible_signed_value_gbp": "26361.87"
+      },
+      {
+        "date": "2011-02-18",
+        "observed_rows": 854,
+        "eligible_signed_value_gbp": "15928.40"
+      },
+      {
+        "date": "2011-02-20",
+        "observed_rows": 864,
+        "eligible_signed_value_gbp": "9578.89"
+      },
+      {
+        "date": "2011-02-21",
+        "observed_rows": 1425,
+        "eligible_signed_value_gbp": "23807.83"
+      },
+      {
+        "date": "2011-02-22",
+        "observed_rows": 1593,
+        "eligible_signed_value_gbp": "32292.62"
+      },
+      {
+        "date": "2011-02-23",
+        "observed_rows": 1578,
+        "eligible_signed_value_gbp": "26792.76"
+      },
+      {
+        "date": "2011-02-24",
+        "observed_rows": 1294,
+        "eligible_signed_value_gbp": "22655.83"
+      },
+      {
+        "date": "2011-02-25",
+        "observed_rows": 978,
+        "eligible_signed_value_gbp": "18029.84"
+      },
+      {
+        "date": "2011-02-27",
+        "observed_rows": 812,
+        "eligible_signed_value_gbp": "9491.05"
+      },
+      {
+        "date": "2011-02-28",
+        "observed_rows": 1737,
+        "eligible_signed_value_gbp": "21753.68"
+      },
+      {
+        "date": "2011-03-01",
+        "observed_rows": 1361,
+        "eligible_signed_value_gbp": "25471.71"
+      },
+      {
+        "date": "2011-03-02",
+        "observed_rows": 935,
+        "eligible_signed_value_gbp": "18296.45"
+      },
+      {
+        "date": "2011-03-03",
+        "observed_rows": 1389,
+        "eligible_signed_value_gbp": "35842.62"
+      },
+      {
+        "date": "2011-03-04",
+        "observed_rows": 1107,
+        "eligible_signed_value_gbp": "19474.87"
+      },
+      {
+        "date": "2011-03-06",
+        "observed_rows": 844,
+        "eligible_signed_value_gbp": "9596.23"
+      },
+      {
+        "date": "2011-03-07",
+        "observed_rows": 1971,
+        "eligible_signed_value_gbp": "30525.58"
+      },
+      {
+        "date": "2011-03-08",
+        "observed_rows": 1600,
+        "eligible_signed_value_gbp": "25017.47"
+      },
+      {
+        "date": "2011-03-09",
+        "observed_rows": 1277,
+        "eligible_signed_value_gbp": "21907.12"
+      },
+      {
+        "date": "2011-03-10",
+        "observed_rows": 1131,
+        "eligible_signed_value_gbp": "25597.89"
+      },
+      {
+        "date": "2011-03-11",
+        "observed_rows": 959,
+        "eligible_signed_value_gbp": "21995.28"
+      },
+      {
+        "date": "2011-03-13",
+        "observed_rows": 537,
+        "eligible_signed_value_gbp": "4137.62"
+      },
+      {
+        "date": "2011-03-14",
+        "observed_rows": 1111,
+        "eligible_signed_value_gbp": "25864.59"
+      },
+      {
+        "date": "2011-03-15",
+        "observed_rows": 1292,
+        "eligible_signed_value_gbp": "20660.03"
+      },
+      {
+        "date": "2011-03-16",
+        "observed_rows": 874,
+        "eligible_signed_value_gbp": "21182.64"
+      },
+      {
+        "date": "2011-03-17",
+        "observed_rows": 2074,
+        "eligible_signed_value_gbp": "38804.25"
+      },
+      {
+        "date": "2011-03-18",
+        "observed_rows": 1379,
+        "eligible_signed_value_gbp": "16770.46"
+      },
+      {
+        "date": "2011-03-20",
+        "observed_rows": 1453,
+        "eligible_signed_value_gbp": "21980.64"
+      },
+      {
+        "date": "2011-03-21",
+        "observed_rows": 1068,
+        "eligible_signed_value_gbp": "16370.27"
+      },
+      {
+        "date": "2011-03-22",
+        "observed_rows": 2384,
+        "eligible_signed_value_gbp": "31312.35"
+      },
+      {
+        "date": "2011-03-23",
+        "observed_rows": 1319,
+        "eligible_signed_value_gbp": "24029.07"
+      },
+      {
+        "date": "2011-03-24",
+        "observed_rows": 1577,
+        "eligible_signed_value_gbp": "36562.10"
+      },
+      {
+        "date": "2011-03-25",
+        "observed_rows": 1386,
+        "eligible_signed_value_gbp": "30656.03"
+      },
+      {
+        "date": "2011-03-27",
+        "observed_rows": 737,
+        "eligible_signed_value_gbp": "8979.98"
+      },
+      {
+        "date": "2011-03-28",
+        "observed_rows": 1672,
+        "eligible_signed_value_gbp": "19207.03"
+      },
+      {
+        "date": "2011-03-29",
+        "observed_rows": 1983,
+        "eligible_signed_value_gbp": "70531.47"
+      },
+      {
+        "date": "2011-03-30",
+        "observed_rows": 1590,
+        "eligible_signed_value_gbp": "31489.25"
+      },
+      {
+        "date": "2011-03-31",
+        "observed_rows": 1738,
+        "eligible_signed_value_gbp": "31004.08"
+      },
+      {
+        "date": "2011-04-01",
+        "observed_rows": 1261,
+        "eligible_signed_value_gbp": "24391.78"
+      },
+      {
+        "date": "2011-04-03",
+        "observed_rows": 731,
+        "eligible_signed_value_gbp": "6878.10"
+      },
+      {
+        "date": "2011-04-04",
+        "observed_rows": 1705,
+        "eligible_signed_value_gbp": "25073.02"
+      },
+      {
+        "date": "2011-04-05",
+        "observed_rows": 1215,
+        "eligible_signed_value_gbp": "28353.83"
+      },
+      {
+        "date": "2011-04-06",
+        "observed_rows": 1122,
+        "eligible_signed_value_gbp": "17279.35"
+      },
+      {
+        "date": "2011-04-07",
+        "observed_rows": 1527,
+        "eligible_signed_value_gbp": "18229.00"
+      },
+      {
+        "date": "2011-04-08",
+        "observed_rows": 1441,
+        "eligible_signed_value_gbp": "23299.14"
+      },
+      {
+        "date": "2011-04-10",
+        "observed_rows": 940,
+        "eligible_signed_value_gbp": "9363.88"
+      },
+      {
+        "date": "2011-04-11",
+        "observed_rows": 1259,
+        "eligible_signed_value_gbp": "22110.31"
+      },
+      {
+        "date": "2011-04-12",
+        "observed_rows": 1152,
+        "eligible_signed_value_gbp": "25124.25"
+      },
+      {
+        "date": "2011-04-13",
+        "observed_rows": 1052,
+        "eligible_signed_value_gbp": "23898.20"
+      },
+      {
+        "date": "2011-04-14",
+        "observed_rows": 1608,
+        "eligible_signed_value_gbp": "35295.58"
+      },
+      {
+        "date": "2011-04-15",
+        "observed_rows": 1483,
+        "eligible_signed_value_gbp": "28327.131"
+      },
+      {
+        "date": "2011-04-17",
+        "observed_rows": 968,
+        "eligible_signed_value_gbp": "12704.30"
+      },
+      {
+        "date": "2011-04-18",
+        "observed_rows": 3208,
+        "eligible_signed_value_gbp": "32185.61"
+      },
+      {
+        "date": "2011-04-19",
+        "observed_rows": 1887,
+        "eligible_signed_value_gbp": "23837.65"
+      },
+      {
+        "date": "2011-04-20",
+        "observed_rows": 1025,
+        "eligible_signed_value_gbp": "28239.39"
+      },
+      {
+        "date": "2011-04-21",
+        "observed_rows": 1930,
+        "eligible_signed_value_gbp": "31198.60"
+      },
+      {
+        "date": "2011-04-26",
+        "observed_rows": 1903,
+        "eligible_signed_value_gbp": "30585.54"
+      },
+      {
+        "date": "2011-04-27",
+        "observed_rows": 1307,
+        "eligible_signed_value_gbp": "25590.56"
+      },
+      {
+        "date": "2011-04-28",
+        "observed_rows": 1192,
+        "eligible_signed_value_gbp": "21241.90"
+      },
+      {
+        "date": "2011-05-01",
+        "observed_rows": 452,
+        "eligible_signed_value_gbp": "6964.66"
+      },
+      {
+        "date": "2011-05-03",
+        "observed_rows": 1449,
+        "eligible_signed_value_gbp": "19617.86"
+      },
+      {
+        "date": "2011-05-04",
+        "observed_rows": 1161,
+        "eligible_signed_value_gbp": "27462.30"
+      },
+      {
+        "date": "2011-05-05",
+        "observed_rows": 1838,
+        "eligible_signed_value_gbp": "28750.65"
+      },
+      {
+        "date": "2011-05-06",
+        "observed_rows": 2051,
+        "eligible_signed_value_gbp": "35714.58"
+      },
+      {
+        "date": "2011-05-08",
+        "observed_rows": 1506,
+        "eligible_signed_value_gbp": "18808.92"
+      },
+      {
+        "date": "2011-05-09",
+        "observed_rows": 1766,
+        "eligible_signed_value_gbp": "26060.43"
+      },
+      {
+        "date": "2011-05-10",
+        "observed_rows": 2586,
+        "eligible_signed_value_gbp": "45564.12"
+      },
+      {
+        "date": "2011-05-11",
+        "observed_rows": 1701,
+        "eligible_signed_value_gbp": "33240.36"
+      },
+      {
+        "date": "2011-05-12",
+        "observed_rows": 1965,
+        "eligible_signed_value_gbp": "59911.97"
+      },
+      {
+        "date": "2011-05-13",
+        "observed_rows": 1425,
+        "eligible_signed_value_gbp": "30744.07"
+      },
+      {
+        "date": "2011-05-15",
+        "observed_rows": 809,
+        "eligible_signed_value_gbp": "9924.28"
+      },
+      {
+        "date": "2011-05-16",
+        "observed_rows": 1609,
+        "eligible_signed_value_gbp": "25279.77"
+      },
+      {
+        "date": "2011-05-17",
+        "observed_rows": 1932,
+        "eligible_signed_value_gbp": "53603.83"
+      },
+      {
+        "date": "2011-05-18",
+        "observed_rows": 1366,
+        "eligible_signed_value_gbp": "34337.29"
+      },
+      {
+        "date": "2011-05-19",
+        "observed_rows": 1949,
+        "eligible_signed_value_gbp": "34348.75"
+      },
+      {
+        "date": "2011-05-20",
+        "observed_rows": 1129,
+        "eligible_signed_value_gbp": "26256.52"
+      },
+      {
+        "date": "2011-05-22",
+        "observed_rows": 1564,
+        "eligible_signed_value_gbp": "24205.37"
+      },
+      {
+        "date": "2011-05-23",
+        "observed_rows": 1646,
+        "eligible_signed_value_gbp": "30739.55"
+      },
+      {
+        "date": "2011-05-24",
+        "observed_rows": 1750,
+        "eligible_signed_value_gbp": "37028.91"
+      },
+      {
+        "date": "2011-05-25",
+        "observed_rows": 1322,
+        "eligible_signed_value_gbp": "24152.28"
+      },
+      {
+        "date": "2011-05-26",
+        "observed_rows": 971,
+        "eligible_signed_value_gbp": "33208.59"
+      },
+      {
+        "date": "2011-05-27",
+        "observed_rows": 1170,
+        "eligible_signed_value_gbp": "28232.19"
+      },
+      {
+        "date": "2011-05-29",
+        "observed_rows": 632,
+        "eligible_signed_value_gbp": "7208.30"
+      },
+      {
+        "date": "2011-05-31",
+        "observed_rows": 1281,
+        "eligible_signed_value_gbp": "21967.96"
+      },
+      {
+        "date": "2011-06-01",
+        "observed_rows": 1456,
+        "eligible_signed_value_gbp": "20191.20"
+      },
+      {
+        "date": "2011-06-02",
+        "observed_rows": 1588,
+        "eligible_signed_value_gbp": "32502.01"
+      },
+      {
+        "date": "2011-06-03",
+        "observed_rows": 858,
+        "eligible_signed_value_gbp": "16751.00"
+      },
+      {
+        "date": "2011-06-05",
+        "observed_rows": 1561,
+        "eligible_signed_value_gbp": "25520.35"
+      },
+      {
+        "date": "2011-06-06",
+        "observed_rows": 1229,
+        "eligible_signed_value_gbp": "16791.39"
+      },
+      {
+        "date": "2011-06-07",
+        "observed_rows": 1926,
+        "eligible_signed_value_gbp": "37644.30"
+      },
+      {
+        "date": "2011-06-08",
+        "observed_rows": 2327,
+        "eligible_signed_value_gbp": "42940.91"
+      },
+      {
+        "date": "2011-06-09",
+        "observed_rows": 1850,
+        "eligible_signed_value_gbp": "45515.75"
+      },
+      {
+        "date": "2011-06-10",
+        "observed_rows": 1067,
+        "eligible_signed_value_gbp": "22540.66"
+      },
+      {
+        "date": "2011-06-12",
+        "observed_rows": 1075,
+        "eligible_signed_value_gbp": "12483.86"
+      },
+      {
+        "date": "2011-06-13",
+        "observed_rows": 1472,
+        "eligible_signed_value_gbp": "20372.93"
+      },
+      {
+        "date": "2011-06-14",
+        "observed_rows": 1587,
+        "eligible_signed_value_gbp": "40211.93"
+      },
+      {
+        "date": "2011-06-15",
+        "observed_rows": 1718,
+        "eligible_signed_value_gbp": "46139.18"
+      },
+      {
+        "date": "2011-06-16",
+        "observed_rows": 1534,
+        "eligible_signed_value_gbp": "34131.73"
+      },
+      {
+        "date": "2011-06-17",
+        "observed_rows": 961,
+        "eligible_signed_value_gbp": "20800.72"
+      },
+      {
+        "date": "2011-06-19",
+        "observed_rows": 1167,
+        "eligible_signed_value_gbp": "22360.01"
+      },
+      {
+        "date": "2011-06-20",
+        "observed_rows": 2020,
+        "eligible_signed_value_gbp": "33493.40"
+      },
+      {
+        "date": "2011-06-21",
+        "observed_rows": 1538,
+        "eligible_signed_value_gbp": "22730.01"
+      },
+      {
+        "date": "2011-06-22",
+        "observed_rows": 1017,
+        "eligible_signed_value_gbp": "21794.94"
+      },
+      {
+        "date": "2011-06-23",
+        "observed_rows": 1973,
+        "eligible_signed_value_gbp": "24273.31"
+      },
+      {
+        "date": "2011-06-24",
+        "observed_rows": 1039,
+        "eligible_signed_value_gbp": "8619.88"
+      },
+      {
+        "date": "2011-06-26",
+        "observed_rows": 708,
+        "eligible_signed_value_gbp": "6175.17"
+      },
+      {
+        "date": "2011-06-27",
+        "observed_rows": 1182,
+        "eligible_signed_value_gbp": "16823.86"
+      },
+      {
+        "date": "2011-06-28",
+        "observed_rows": 1043,
+        "eligible_signed_value_gbp": "34704.64"
+      },
+      {
+        "date": "2011-06-29",
+        "observed_rows": 1358,
+        "eligible_signed_value_gbp": "21775.43"
+      },
+      {
+        "date": "2011-06-30",
+        "observed_rows": 1620,
+        "eligible_signed_value_gbp": "43834.55"
+      },
+      {
+        "date": "2011-07-01",
+        "observed_rows": 1027,
+        "eligible_signed_value_gbp": "13171.82"
+      },
+      {
+        "date": "2011-07-03",
+        "observed_rows": 602,
+        "eligible_signed_value_gbp": "5977.14"
+      },
+      {
+        "date": "2011-07-04",
+        "observed_rows": 2200,
+        "eligible_signed_value_gbp": "44154.75"
+      },
+      {
+        "date": "2011-07-05",
+        "observed_rows": 2202,
+        "eligible_signed_value_gbp": "40334.97"
+      },
+      {
+        "date": "2011-07-06",
+        "observed_rows": 1816,
+        "eligible_signed_value_gbp": "26279.58"
+      },
+      {
+        "date": "2011-07-07",
+        "observed_rows": 1940,
+        "eligible_signed_value_gbp": "31357.72"
+      },
+      {
+        "date": "2011-07-08",
+        "observed_rows": 1630,
+        "eligible_signed_value_gbp": "26840.08"
+      },
+      {
+        "date": "2011-07-10",
+        "observed_rows": 820,
+        "eligible_signed_value_gbp": "5692.07"
+      },
+      {
+        "date": "2011-07-11",
+        "observed_rows": 1515,
+        "eligible_signed_value_gbp": "22429.53"
+      },
+      {
+        "date": "2011-07-12",
+        "observed_rows": 1667,
+        "eligible_signed_value_gbp": "25892.04"
+      },
+      {
+        "date": "2011-07-13",
+        "observed_rows": 1618,
+        "eligible_signed_value_gbp": "11612.05"
+      },
+      {
+        "date": "2011-07-14",
+        "observed_rows": 1734,
+        "eligible_signed_value_gbp": "32575.96"
+      },
+      {
+        "date": "2011-07-15",
+        "observed_rows": 1136,
+        "eligible_signed_value_gbp": "14478.93"
+      },
+      {
+        "date": "2011-07-17",
+        "observed_rows": 1248,
+        "eligible_signed_value_gbp": "17174.66"
+      },
+      {
+        "date": "2011-07-18",
+        "observed_rows": 2234,
+        "eligible_signed_value_gbp": "28443.27"
+      },
+      {
+        "date": "2011-07-19",
+        "observed_rows": 1667,
+        "eligible_signed_value_gbp": "49316.78"
+      },
+      {
+        "date": "2011-07-20",
+        "observed_rows": 2015,
+        "eligible_signed_value_gbp": "27305.41"
+      },
+      {
+        "date": "2011-07-21",
+        "observed_rows": 1570,
+        "eligible_signed_value_gbp": "30957.07"
+      },
+      {
+        "date": "2011-07-22",
+        "observed_rows": 1301,
+        "eligible_signed_value_gbp": "20015.23"
+      },
+      {
+        "date": "2011-07-24",
+        "observed_rows": 1125,
+        "eligible_signed_value_gbp": "26476.20"
+      },
+      {
+        "date": "2011-07-25",
+        "observed_rows": 1946,
+        "eligible_signed_value_gbp": "26687.65"
+      },
+      {
+        "date": "2011-07-26",
+        "observed_rows": 1279,
+        "eligible_signed_value_gbp": "21271.301"
+      },
+      {
+        "date": "2011-07-27",
+        "observed_rows": 1259,
+        "eligible_signed_value_gbp": "25568.45"
+      },
+      {
+        "date": "2011-07-28",
+        "observed_rows": 1565,
+        "eligible_signed_value_gbp": "55706.88"
+      },
+      {
+        "date": "2011-07-29",
+        "observed_rows": 1131,
+        "eligible_signed_value_gbp": "18094.21"
+      },
+      {
+        "date": "2011-07-31",
+        "observed_rows": 1271,
+        "eligible_signed_value_gbp": "33486.36"
+      },
+      {
+        "date": "2011-08-01",
+        "observed_rows": 1200,
+        "eligible_signed_value_gbp": "21362.84"
+      },
+      {
+        "date": "2011-08-02",
+        "observed_rows": 1369,
+        "eligible_signed_value_gbp": "14947.27"
+      },
+      {
+        "date": "2011-08-03",
+        "observed_rows": 1560,
+        "eligible_signed_value_gbp": "27075.02"
+      },
+      {
+        "date": "2011-08-04",
+        "observed_rows": 1839,
+        "eligible_signed_value_gbp": "61028.65"
+      },
+      {
+        "date": "2011-08-05",
+        "observed_rows": 1455,
+        "eligible_signed_value_gbp": "21298.30"
+      },
+      {
+        "date": "2011-08-07",
+        "observed_rows": 541,
+        "eligible_signed_value_gbp": "7464.12"
+      },
+      {
+        "date": "2011-08-08",
+        "observed_rows": 1490,
+        "eligible_signed_value_gbp": "19987.15"
+      },
+      {
+        "date": "2011-08-09",
+        "observed_rows": 1119,
+        "eligible_signed_value_gbp": "26623.20"
+      },
+      {
+        "date": "2011-08-10",
+        "observed_rows": 1376,
+        "eligible_signed_value_gbp": "27474.22"
+      },
+      {
+        "date": "2011-08-11",
+        "observed_rows": 1984,
+        "eligible_signed_value_gbp": "72132.79"
+      },
+      {
+        "date": "2011-08-12",
+        "observed_rows": 1122,
+        "eligible_signed_value_gbp": "10049.48"
+      },
+      {
+        "date": "2011-08-14",
+        "observed_rows": 557,
+        "eligible_signed_value_gbp": "5150.18"
+      },
+      {
+        "date": "2011-08-15",
+        "observed_rows": 926,
+        "eligible_signed_value_gbp": "17205.54"
+      },
+      {
+        "date": "2011-08-16",
+        "observed_rows": 1035,
+        "eligible_signed_value_gbp": "19103.71"
+      },
+      {
+        "date": "2011-08-17",
+        "observed_rows": 1666,
+        "eligible_signed_value_gbp": "49392.22"
+      },
+      {
+        "date": "2011-08-18",
+        "observed_rows": 1539,
+        "eligible_signed_value_gbp": "53225.67"
+      },
+      {
+        "date": "2011-08-19",
+        "observed_rows": 819,
+        "eligible_signed_value_gbp": "17248.54"
+      },
+      {
+        "date": "2011-08-21",
+        "observed_rows": 1070,
+        "eligible_signed_value_gbp": "14549.21"
+      },
+      {
+        "date": "2011-08-22",
+        "observed_rows": 1272,
+        "eligible_signed_value_gbp": "27978.41"
+      },
+      {
+        "date": "2011-08-23",
+        "observed_rows": 1458,
+        "eligible_signed_value_gbp": "25756.30"
+      },
+      {
+        "date": "2011-08-24",
+        "observed_rows": 1876,
+        "eligible_signed_value_gbp": "37074.90"
+      },
+      {
+        "date": "2011-08-25",
+        "observed_rows": 1342,
+        "eligible_signed_value_gbp": "22458.88"
+      },
+      {
+        "date": "2011-08-26",
+        "observed_rows": 929,
+        "eligible_signed_value_gbp": "25550.23"
+      },
+      {
+        "date": "2011-08-28",
+        "observed_rows": 1200,
+        "eligible_signed_value_gbp": "10784.78"
+      },
+      {
+        "date": "2011-08-30",
+        "observed_rows": 3235,
+        "eligible_signed_value_gbp": "31640.90"
+      },
+      {
+        "date": "2011-08-31",
+        "observed_rows": 1305,
+        "eligible_signed_value_gbp": "16118.00"
+      },
+      {
+        "date": "2011-09-01",
+        "observed_rows": 1405,
+        "eligible_signed_value_gbp": "37296.60"
+      },
+      {
+        "date": "2011-09-02",
+        "observed_rows": 2376,
+        "eligible_signed_value_gbp": "41745.07"
+      },
+      {
+        "date": "2011-09-04",
+        "observed_rows": 1343,
+        "eligible_signed_value_gbp": "17018.49"
+      },
+      {
+        "date": "2011-09-05",
+        "observed_rows": 1587,
+        "eligible_signed_value_gbp": "36844.04"
+      },
+      {
+        "date": "2011-09-06",
+        "observed_rows": 1140,
+        "eligible_signed_value_gbp": "28052.62"
+      },
+      {
+        "date": "2011-09-07",
+        "observed_rows": 2112,
+        "eligible_signed_value_gbp": "34125.65"
+      },
+      {
+        "date": "2011-09-08",
+        "observed_rows": 1779,
+        "eligible_signed_value_gbp": "26708.00"
+      },
+      {
+        "date": "2011-09-09",
+        "observed_rows": 1607,
+        "eligible_signed_value_gbp": "29317.69"
+      },
+      {
+        "date": "2011-09-11",
+        "observed_rows": 2032,
+        "eligible_signed_value_gbp": "35465.47"
+      },
+      {
+        "date": "2011-09-12",
+        "observed_rows": 1702,
+        "eligible_signed_value_gbp": "29039.31"
+      },
+      {
+        "date": "2011-09-13",
+        "observed_rows": 2438,
+        "eligible_signed_value_gbp": "54828.45"
+      },
+      {
+        "date": "2011-09-14",
+        "observed_rows": 1376,
+        "eligible_signed_value_gbp": "23360.66"
+      },
+      {
+        "date": "2011-09-15",
+        "observed_rows": 2197,
+        "eligible_signed_value_gbp": "62943.81"
+      },
+      {
+        "date": "2011-09-16",
+        "observed_rows": 1475,
+        "eligible_signed_value_gbp": "25858.06"
+      },
+      {
+        "date": "2011-09-18",
+        "observed_rows": 1274,
+        "eligible_signed_value_gbp": "15692.33"
+      },
+      {
+        "date": "2011-09-19",
+        "observed_rows": 1436,
+        "eligible_signed_value_gbp": "46212.21"
+      },
+      {
+        "date": "2011-09-20",
+        "observed_rows": 1718,
+        "eligible_signed_value_gbp": "109286.21"
+      },
+      {
+        "date": "2011-09-21",
+        "observed_rows": 3129,
+        "eligible_signed_value_gbp": "42944.07"
+      },
+      {
+        "date": "2011-09-22",
+        "observed_rows": 2748,
+        "eligible_signed_value_gbp": "57076.83"
+      },
+      {
+        "date": "2011-09-23",
+        "observed_rows": 2642,
+        "eligible_signed_value_gbp": "39426.48"
+      },
+      {
+        "date": "2011-09-25",
+        "observed_rows": 1987,
+        "eligible_signed_value_gbp": "31210.921"
+      },
+      {
+        "date": "2011-09-26",
+        "observed_rows": 1554,
+        "eligible_signed_value_gbp": "28642.271"
+      },
+      {
+        "date": "2011-09-27",
+        "observed_rows": 1897,
+        "eligible_signed_value_gbp": "35752.16"
+      },
+      {
+        "date": "2011-09-28",
+        "observed_rows": 2877,
+        "eligible_signed_value_gbp": "43383.04"
+      },
+      {
+        "date": "2011-09-29",
+        "observed_rows": 2508,
+        "eligible_signed_value_gbp": "43464.33"
+      },
+      {
+        "date": "2011-09-30",
+        "observed_rows": 1887,
+        "eligible_signed_value_gbp": "43992.85"
+      },
+      {
+        "date": "2011-10-02",
+        "observed_rows": 1429,
+        "eligible_signed_value_gbp": "11623.58"
+      },
+      {
+        "date": "2011-10-03",
+        "observed_rows": 2296,
+        "eligible_signed_value_gbp": "64214.78"
+      },
+      {
+        "date": "2011-10-04",
+        "observed_rows": 2797,
+        "eligible_signed_value_gbp": "48240.84"
+      },
+      {
+        "date": "2011-10-05",
+        "observed_rows": 2447,
+        "eligible_signed_value_gbp": "75244.43"
+      },
+      {
+        "date": "2011-10-06",
+        "observed_rows": 3189,
+        "eligible_signed_value_gbp": "55306.28"
+      },
+      {
+        "date": "2011-10-07",
+        "observed_rows": 2426,
+        "eligible_signed_value_gbp": "47538.02"
+      },
+      {
+        "date": "2011-10-09",
+        "observed_rows": 1292,
+        "eligible_signed_value_gbp": "11922.24"
+      },
+      {
+        "date": "2011-10-10",
+        "observed_rows": 3232,
+        "eligible_signed_value_gbp": "44265.89"
+      },
+      {
+        "date": "2011-10-11",
+        "observed_rows": 2467,
+        "eligible_signed_value_gbp": "38267.75"
+      },
+      {
+        "date": "2011-10-12",
+        "observed_rows": 2193,
+        "eligible_signed_value_gbp": "29302.85"
+      },
+      {
+        "date": "2011-10-13",
+        "observed_rows": 2358,
+        "eligible_signed_value_gbp": "37067.17"
+      },
+      {
+        "date": "2011-10-14",
+        "observed_rows": 1810,
+        "eligible_signed_value_gbp": "35225.54"
+      },
+      {
+        "date": "2011-10-16",
+        "observed_rows": 1254,
+        "eligible_signed_value_gbp": "21605.44"
+      },
+      {
+        "date": "2011-10-17",
+        "observed_rows": 2944,
+        "eligible_signed_value_gbp": "47064.14"
+      },
+      {
+        "date": "2011-10-18",
+        "observed_rows": 2908,
+        "eligible_signed_value_gbp": "44637.84"
+      },
+      {
+        "date": "2011-10-19",
+        "observed_rows": 2318,
+        "eligible_signed_value_gbp": "36003.43"
+      },
+      {
+        "date": "2011-10-20",
+        "observed_rows": 2350,
+        "eligible_signed_value_gbp": "60793.14"
+      },
+      {
+        "date": "2011-10-21",
+        "observed_rows": 1404,
+        "eligible_signed_value_gbp": "62961.26"
+      },
+      {
+        "date": "2011-10-23",
+        "observed_rows": 1728,
+        "eligible_signed_value_gbp": "12302.41"
+      },
+      {
+        "date": "2011-10-24",
+        "observed_rows": 2976,
+        "eligible_signed_value_gbp": "38407.72"
+      },
+      {
+        "date": "2011-10-25",
+        "observed_rows": 2492,
+        "eligible_signed_value_gbp": "40807.49"
+      },
+      {
+        "date": "2011-10-26",
+        "observed_rows": 1930,
+        "eligible_signed_value_gbp": "37842.08"
+      },
+      {
+        "date": "2011-10-27",
+        "observed_rows": 2540,
+        "eligible_signed_value_gbp": "47480.15"
+      },
+      {
+        "date": "2011-10-28",
+        "observed_rows": 1641,
+        "eligible_signed_value_gbp": "39559.47"
+      },
+      {
+        "date": "2011-10-30",
+        "observed_rows": 2907,
+        "eligible_signed_value_gbp": "34545.28"
+      },
+      {
+        "date": "2011-10-31",
+        "observed_rows": 3414,
+        "eligible_signed_value_gbp": "48475.45"
+      },
+      {
+        "date": "2011-11-01",
+        "observed_rows": 1786,
+        "eligible_signed_value_gbp": "28741.55"
+      },
+      {
+        "date": "2011-11-02",
+        "observed_rows": 2632,
+        "eligible_signed_value_gbp": "45239.06"
+      },
+      {
+        "date": "2011-11-03",
+        "observed_rows": 2419,
+        "eligible_signed_value_gbp": "62816.55"
+      },
+      {
+        "date": "2011-11-04",
+        "observed_rows": 3011,
+        "eligible_signed_value_gbp": "60081.76"
+      },
+      {
+        "date": "2011-11-06",
+        "observed_rows": 3437,
+        "eligible_signed_value_gbp": "42912.40"
+      },
+      {
+        "date": "2011-11-07",
+        "observed_rows": 2099,
+        "eligible_signed_value_gbp": "70001.08"
+      },
+      {
+        "date": "2011-11-08",
+        "observed_rows": 4070,
+        "eligible_signed_value_gbp": "56647.66"
+      },
+      {
+        "date": "2011-11-09",
+        "observed_rows": 2716,
+        "eligible_signed_value_gbp": "62599.43"
+      },
+      {
+        "date": "2011-11-10",
+        "observed_rows": 3275,
+        "eligible_signed_value_gbp": "68956.24"
+      },
+      {
+        "date": "2011-11-11",
+        "observed_rows": 4089,
+        "eligible_signed_value_gbp": "54835.51"
+      },
+      {
+        "date": "2011-11-13",
+        "observed_rows": 3018,
+        "eligible_signed_value_gbp": "33520.22"
+      },
+      {
+        "date": "2011-11-14",
+        "observed_rows": 3597,
+        "eligible_signed_value_gbp": "112141.11"
+      },
+      {
+        "date": "2011-11-15",
+        "observed_rows": 3445,
+        "eligible_signed_value_gbp": "60594.23"
+      },
+      {
+        "date": "2011-11-16",
+        "observed_rows": 4195,
+        "eligible_signed_value_gbp": "64408.70"
+      },
+      {
+        "date": "2011-11-17",
+        "observed_rows": 3621,
+        "eligible_signed_value_gbp": "60329.72"
+      },
+      {
+        "date": "2011-11-18",
+        "observed_rows": 2920,
+        "eligible_signed_value_gbp": "48031.80"
+      },
+      {
+        "date": "2011-11-20",
+        "observed_rows": 3334,
+        "eligible_signed_value_gbp": "34902.01"
+      },
+      {
+        "date": "2011-11-21",
+        "observed_rows": 2930,
+        "eligible_signed_value_gbp": "48302.50"
+      },
+      {
+        "date": "2011-11-22",
+        "observed_rows": 3967,
+        "eligible_signed_value_gbp": "62307.32"
+      },
+      {
+        "date": "2011-11-23",
+        "observed_rows": 3619,
+        "eligible_signed_value_gbp": "78480.70"
+      },
+      {
+        "date": "2011-11-24",
+        "observed_rows": 3766,
+        "eligible_signed_value_gbp": "48080.28"
+      },
+      {
+        "date": "2011-11-25",
+        "observed_rows": 3125,
+        "eligible_signed_value_gbp": "50442.72"
+      },
+      {
+        "date": "2011-11-27",
+        "observed_rows": 2543,
+        "eligible_signed_value_gbp": "20571.50"
+      },
+      {
+        "date": "2011-11-28",
+        "observed_rows": 3330,
+        "eligible_signed_value_gbp": "55442.02"
+      },
+      {
+        "date": "2011-11-29",
+        "observed_rows": 4313,
+        "eligible_signed_value_gbp": "72219.20"
+      },
+      {
+        "date": "2011-11-30",
+        "observed_rows": 3454,
+        "eligible_signed_value_gbp": "59150.98"
+      },
+      {
+        "date": "2011-12-01",
+        "observed_rows": 2901,
+        "eligible_signed_value_gbp": "51410.95"
+      },
+      {
+        "date": "2011-12-02",
+        "observed_rows": 2880,
+        "eligible_signed_value_gbp": "57086.06"
+      },
+      {
+        "date": "2011-12-04",
+        "observed_rows": 2038,
+        "eligible_signed_value_gbp": "24565.78"
+      },
+      {
+        "date": "2011-12-05",
+        "observed_rows": 5331,
+        "eligible_signed_value_gbp": "57751.32"
+      },
+      {
+        "date": "2011-12-06",
+        "observed_rows": 3365,
+        "eligible_signed_value_gbp": "54228.37"
+      },
+      {
+        "date": "2011-12-07",
+        "observed_rows": 2438,
+        "eligible_signed_value_gbp": "75076.22"
+      },
+      {
+        "date": "2011-12-08",
+        "observed_rows": 4940,
+        "eligible_signed_value_gbp": "81417.78"
+      },
+      {
+        "date": "2011-12-09",
+        "observed_rows": 1632,
+        "eligible_signed_value_gbp": "32131.53"
+      }
+    ],
+    "daily_volume_warnings": [
+      {
+        "date": "2011-02-06",
+        "observed_rows": 279,
+        "baseline_rows": 800.5,
+        "ratio": 0.3485,
+        "rule": "low_volume"
+      },
+      {
+        "date": "2011-04-18",
+        "observed_rows": 3208,
+        "baseline_rows": 1465.5,
+        "ratio": 2.189,
+        "rule": "high_volume"
+      },
+      {
+        "date": "2011-08-07",
+        "observed_rows": 541,
+        "baseline_rows": 1186.5,
+        "ratio": 0.456,
+        "rule": "low_volume"
+      },
+      {
+        "date": "2011-08-14",
+        "observed_rows": 557,
+        "baseline_rows": 1186.5,
+        "ratio": 0.4694,
+        "rule": "low_volume"
+      },
+      {
+        "date": "2011-08-30",
+        "observed_rows": 3235,
+        "baseline_rows": 1244.0,
+        "ratio": 2.6005,
+        "rule": "high_volume"
+      },
+      {
+        "date": "2011-09-02",
+        "observed_rows": 2376,
+        "baseline_rows": 1025.5,
+        "ratio": 2.3169,
+        "rule": "high_volume"
+      },
+      {
+        "date": "2011-10-30",
+        "observed_rows": 2907,
+        "baseline_rows": 1360.5,
+        "ratio": 2.1367,
+        "rule": "high_volume"
+      },
+      {
+        "date": "2011-11-06",
+        "observed_rows": 3437,
+        "baseline_rows": 1510.0,
+        "ratio": 2.2762,
+        "rule": "high_volume"
+      },
+      {
+        "date": "2011-11-11",
+        "observed_rows": 4089,
+        "baseline_rows": 1725.5,
+        "ratio": 2.3697,
+        "rule": "high_volume"
+      }
+    ]
+  },
+  "quality": {
+    "data_rows": 541909,
+    "distinct_parsed_rows": 536641,
+    "exact_repeat_groups": 4879,
+    "exact_repeat_rows_beyond_first": 5268,
+    "rows_in_exact_repeat_groups": 10147,
+    "missing_cells_by_field": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 1454,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 135080,
+      "Country": 0
+    },
+    "rows_with_any_missing_field": 135080,
+    "rows_retained": 541909
+  },
+  "workflow": {
+    "rows_by_highest_severity": {
+      "pass": 401564,
+      "warning": 140345,
+      "block": 0
+    },
+    "repeat_policy": "only occurrences after first add a warning; all rows are retained",
+    "incident_status": "review_required",
+    "quarantine_reference_count": 0,
+    "incidents": [
+      {
+        "rule": "customer_id_missing",
+        "severity": "warning",
+        "count": 135080,
+        "unit": "rows",
+        "action": "retain and review"
+      },
+      {
+        "rule": "description_invalid_type",
+        "severity": "warning",
+        "count": 1,
+        "unit": "rows",
+        "action": "retain and review"
+      },
+      {
+        "rule": "description_missing",
+        "severity": "warning",
+        "count": 1454,
+        "unit": "rows",
+        "action": "retain and review"
+      },
+      {
+        "rule": "exact_repeat_candidate",
+        "severity": "warning",
+        "count": 5268,
+        "unit": "rows beyond first",
+        "action": "retain and review; no unique line identifier"
+      },
+      {
+        "rule": "high_volume",
+        "severity": "warning",
+        "count": 6,
+        "unit": "observed dates",
+        "action": "investigate prior-only volume signal"
+      },
+      {
+        "rule": "invoice_nonstandard_format",
+        "severity": "warning",
+        "count": 3,
+        "unit": "rows",
+        "action": "retain and review"
+      },
+      {
+        "rule": "low_volume",
+        "severity": "warning",
+        "count": 3,
+        "unit": "observed dates",
+        "action": "investigate prior-only volume signal"
+      },
+      {
+        "rule": "negative_quantity_non_cancellation",
+        "severity": "warning",
+        "count": 1336,
+        "unit": "rows",
+        "action": "retain and review"
+      },
+      {
+        "rule": "unit_price_negative",
+        "severity": "warning",
+        "count": 2,
+        "unit": "rows",
+        "action": "retain and review"
+      },
+      {
+        "rule": "unit_price_zero",
+        "severity": "warning",
+        "count": 2515,
+        "unit": "rows",
+        "action": "retain and review"
+      }
+    ]
+  }
+}

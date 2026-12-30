@@ -138,10 +138,12 @@ def volume_anomalies(daily_counts):
     return results
 
 
-def audit_rows(rows):
+def audit_rows(rows, *, observe=None):
     """Aggregate contract findings and reconcile the computable signed values.
 
-    Never returns raw identifiers. Missing monetary values are counted explicitly,
+    The optional observer receives the 1-based data-row position, raw row and
+    findings for a caller-owned in-memory audit; this return value contains
+    no raw identifiers. Missing monetary values are counted explicitly,
     not silently treated as zero. Warnings do not exclude rows from KPI view.
     """
     counts = Counter()
@@ -154,6 +156,8 @@ def audit_rows(rows):
     for row in rows:
         total += 1
         findings, signed, day, cancellation = inspect_row(row)
+        if observe is not None:
+            observe(total, row, findings)
         cancellations += bool(cancellation)
         is_block = any(f.severity == "block" for f in findings)
         is_warn = any(f.severity == "warning" for f in findings)

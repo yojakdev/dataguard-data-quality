@@ -1,0 +1,101 @@
+{
+  "scope": "Seven hand-built synthetic cases; not an estimate of real-world detection accuracy.",
+  "cases": [
+    {
+      "scenario": "clean_control",
+      "expected_rules": [],
+      "observed_rules": [],
+      "expected_blocked_rows": 0,
+      "observed_blocked_rows": 0,
+      "expected_eligible_signed_value": "10",
+      "observed_eligible_signed_value": "10",
+      "passed": true
+    },
+    {
+      "scenario": "known_repeat",
+      "expected_rules": [
+        "exact_repeat_candidate"
+      ],
+      "observed_rules": [
+        "exact_repeat_candidate"
+      ],
+      "expected_blocked_rows": 0,
+      "observed_blocked_rows": 0,
+      "expected_eligible_signed_value": "16",
+      "observed_eligible_signed_value": "16",
+      "passed": true
+    },
+    {
+      "scenario": "missing_customer",
+      "expected_rules": [
+        "customer_id_missing"
+      ],
+      "observed_rules": [
+        "customer_id_missing"
+      ],
+      "expected_blocked_rows": 0,
+      "observed_blocked_rows": 0,
+      "expected_eligible_signed_value": "10",
+      "observed_eligible_signed_value": "10",
+      "passed": true
+    },
+    {
+      "scenario": "quantity_text",
+      "expected_rules": [
+        "quantity_invalid_integer"
+      ],
+      "observed_rules": [
+        "quantity_invalid_integer"
+      ],
+      "expected_blocked_rows": 1,
+      "observed_blocked_rows": 1,
+      "expected_eligible_signed_value": "4",
+      "observed_eligible_signed_value": "4",
+      "passed": true
+    },
+    {
+      "scenario": "invalid_date",
+      "expected_rules": [
+        "invoice_date_invalid"
+      ],
+      "observed_rules": [
+        "invoice_date_invalid"
+      ],
+      "expected_blocked_rows": 1,
+      "observed_blocked_rows": 1,
+      "expected_eligible_signed_value": "4",
+      "observed_eligible_signed_value": "4",
+      "passed": true
+    },
+    {
+      "scenario": "wrong_cancellation_sign",
+      "expected_rules": [
+        "positive_quantity_cancellation"
+      ],
+      "observed_rules": [
+        "positive_quantity_cancellation"
+      ],
+      "expected_blocked_rows": 0,
+      "observed_blocked_rows": 0,
+      "expected_eligible_signed_value": "16",
+      "observed_eligible_signed_value": "16",
+      "passed": true
+    },
+    {
+      "scenario": "missing_price",
+      "expected_rules": [
+        "unit_price_invalid_numeric"
+      ],
+      "observed_rules": [
+        "unit_price_invalid_numeric"
+      ],
+      "expected_blocked_rows": 1,
+      "observed_blocked_rows": 1,
+      "expected_eligible_signed_value": "4",
+      "observed_eligible_signed_value": "4",
+      "passed": true
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

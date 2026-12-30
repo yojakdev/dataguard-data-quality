@@ -110,6 +110,37 @@ The source archive checksum was verified before and after reading. An independen
 
 **Interview explanation:** A missing customer ID does not invalidate line-level arithmetic. I distinguish warnings (retain and investigate) from blockers (exclude only from the proposed KPI view). I preserve signed cancellations, account separately for blocked and uncomputable rows, and compare volume to prior same weekdays rather than using tomorrow's information.
 
+
+## Day 5: One-pass incident workflow, quarantine and controlled evaluation
+
+```bash
+python workflow.py data/raw/online-retail.zip --report incident_report.json --quarantine data/quarantine/references.json
+python fault_evaluation.py > fault_evaluation.json
+python -m unittest -v
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/` for the interactive dashboard (also available as [index.html](index.html)). The single audit traversal reuses the prior field contract, adds repeat warnings, and creates an aggregate incident queue with severity, count, unit and suggested review action. Source checksum and row count must pass before outputs are written. The two JSON reports are independently replaced atomically; the source is never changed. A quarantine reference only records the worksheet row number (including the header offset) and blocking rules, with the pinned source fingerprint; it is optional and stored locally under the ignored `data/quarantine/` directory, not posted publicly. No original data rows are copied. The report excludes blocked rows **only** from the proposed KPI view.
+
+| Unified official-source result | Observed |
+|---|---:|
+| Verified and retained input lines | 541,909 |
+| Pass without a field/repeat warning | 401,564 |
+| Highest severity warning (field/sign or repeat) | 140,345 |
+| Highest severity block / quarantine references | 0 |
+| Rule-level signals (mixed units) | 10 |
+| Exact repeats beyond first occurrence | 5,268 |
+| Volume alert dates | 9 |
+| Computable signed-value reconciliation difference | £0 |
+
+The combined highest-severity breakdown counts each row exactly once, with block > warning > pass. Only repeat occurrences after the first receive a repeat warning; a repeat group is not a confirmed duplicate. Daily alert events are separate from row severity. Rule-level counts overlap and can refer to different units, so their sum is not a unique row count. The official source has no row blockers under these illustrative analytical rules, **not** proof of perfectly clean data. The unified report exactly matched both previous official-source audit outputs.
+
+The seven hand-built [fault evaluation cases](fault_evaluation.json) cover a clean control, known repeat, missing optional customer ID, text quantity, invalid timestamp, inconsistent cancellation sign, and missing unit price. All seven met their predeclared exact rule set, blocked-row count and eligible signed-value expectation. For example, the known injected repeat raises the illustrative total from £10 to £16 without automatically deleting a line; invalid timestamp blocks a still-computable £6 and retains its signed value in reconciliation. This is a deterministic scenario check, **not** a measured production detection rate or evidence of real retailer incidents.
+
+The dashboard offers severity/search filters, quarter selection, volume markers, an alert-only table, signed-value reconciliation, a controlled test matrix and a persistent light/dark theme. The charts use aggregate data only. Thirty-two automated Python tests pass, including eight new workflow tests for consistency with existing aggregators, severity precedence, quarantine row references, safe output handling and the synthetic fault matrix.
+
+**Interview explanation:** “DataGuard assigns an auditable severity, retains warnings, and sends only contract blockers to a separate quarantine-reference queue. For a controlled repeat, it flags the extra line without guessing whether it is a true business duplicate. Every incident includes its count and unit, and I reconcile computable input value against accepted plus blocked value.”
+
 ## Incremental roadmap
 
 1. KPI contract and regression fixture ✅
@@ -118,8 +149,8 @@ The source archive checksum was verified before and after reading. An independen
 4. Type checks, sign/cancellation treatment, and business rules ✅
 5. Time and volume anomaly rules ✅
 6. Data contracts and KPI reconciliation ✅
-7. Incident severity, logs, quarantine and command-line workflow
-8. Dashboard and controlled fault-injection evaluation
+7. Incident severity, logs, quarantine and command-line workflow ✅
+8. Dashboard and controlled fault-injection evaluation (local dashboard ready; public deployment pending)
 9. CI, reproducible documentation, and interview walkthrough
 
 ## Interview explanation
