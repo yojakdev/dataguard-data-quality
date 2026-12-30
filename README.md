@@ -2,7 +2,7 @@
 
 An incremental data engineering portfolio project by Yojak Choubisa, developed with AI coding assistance. The goal is to detect data quality incidents before unreliable retail KPIs reach a dashboard, while preserving valid business records and making every decision auditable.
 
-## Source and scope
+[**Explore the live interactive dashboard**](https://yojakdev.github.io/dataguard-data-quality/) · [Regression tests](https://github.com/yojakdev/dataguard-data-quality/actions/runs/52728253665)\n\n## Source and scope
 
 - Source: Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5BW33](https://doi.org/10.24432/C5BW33) · [Official dataset](https://archive.ics.uci.edu/dataset/352/online%2Bretail).
 - UCI describes 541,909 UK retailer transaction lines from December 2010 to December 2011; data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). On Day 2 the official archive was downloaded and all 541,909 data rows were counted and the eight-column workbook header was verified. Day 3 reports aggregate exact-repeat and blank-field warnings below.
@@ -137,7 +137,7 @@ The combined highest-severity breakdown counts each row exactly once, with block
 
 The seven hand-built [fault evaluation cases](fault_evaluation.json) cover a clean control, known repeat, missing optional customer ID, text quantity, invalid timestamp, inconsistent cancellation sign, and missing unit price. All seven met their predeclared exact rule set, blocked-row count and eligible signed-value expectation. For example, the known injected repeat raises the illustrative total from £10 to £16 without automatically deleting a line; invalid timestamp blocks a still-computable £6 and retains its signed value in reconciliation. This is a deterministic scenario check, **not** a measured production detection rate or evidence of real retailer incidents.
 
-The dashboard offers severity/search filters, quarter selection, volume markers, an alert-only table, signed-value reconciliation, a controlled test matrix and a persistent light/dark theme. The charts use aggregate data only. Thirty-two automated Python tests pass, including eight new workflow tests for consistency with existing aggregators, severity precedence, quarantine row references, safe output handling and the synthetic fault matrix.
+The [live dashboard](https://yojakdev.github.io/dataguard-data-quality/) offers severity/search filters, quarter selection, volume markers, an alert-only table, signed-value reconciliation, a controlled test matrix and a persistent light/dark theme. The charts use aggregate data only. The GitHub Actions Python 3.10/3.12 regression workflow succeeded. The hosted dashboard was opened and quarter/alert filters, marker details, severity/search and theme were checked in a desktop browser. Mobile-responsive CSS is included, but mobile browser rendering has not yet been independently retested. Thirty-two automated Python tests pass, including eight new workflow tests for consistency with existing aggregators, severity precedence, quarantine row references, safe output handling and the synthetic fault matrix.
 
 **Interview explanation:** “DataGuard assigns an auditable severity, retains warnings, and sends only contract blockers to a separate quarantine-reference queue. For a controlled repeat, it flags the extra line without guessing whether it is a true business duplicate. Every incident includes its count and unit, and I reconcile computable input value against accepted plus blocked value.”
 
@@ -150,8 +150,8 @@ The dashboard offers severity/search filters, quarter selection, volume markers,
 5. Time and volume anomaly rules ✅
 6. Data contracts and KPI reconciliation ✅
 7. Incident severity, logs, quarantine and command-line workflow ✅
-8. Dashboard and controlled fault-injection evaluation (local dashboard ready; public deployment pending)
-9. CI, reproducible documentation, and interview walkthrough
+8. Dashboard and controlled fault-injection evaluation ✅
+9. CI, reproducible documentation, and interview walkthrough ✅ (private guide delivered)
 
 ## Interview explanation
 
